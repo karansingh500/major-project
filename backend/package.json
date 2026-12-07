@@ -1,0 +1,21 @@
+{
+  "name": "cafeteria-backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/dev.js",
+    "start": "node server/index.js",
+    "db:migrate": "node server/migrate.js",
+    "university:create": "node server/create-university.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "nextgen-smart-cafeteria": "file:..",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1"
+  }
+}
