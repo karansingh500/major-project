@@ -4,7 +4,7 @@ import './Dashboard.css'
 
 const statuses = ['received', 'preparing', 'ready', 'collected']
 
-export default function KitchenDashboard({ session, onLogout }) {
+export default function KitchenDashboard({ session, onLogout, onHome }) {
   const [orders, setOrders] = useState([])
   const [error, setError] = useState('')
   const [isLoaded, setIsLoaded] = useState(false)
@@ -60,7 +60,14 @@ export default function KitchenDashboard({ session, onLogout }) {
   return (
     <main className="dashboard-shell">
       <header className="dashboard-header">
-        <div>
+        <div className="dashboard-brand-group">
+          <a className="brand dashboard-brand" href="/" onClick={(event) => {
+            event.preventDefault()
+            onHome()
+          }} aria-label="CampusBite home">
+            <span className="brand-mark">✦</span>
+            <span>campus<span>bite</span></span>
+          </a>
           <p className="eyebrow">KITCHEN DASHBOARD</p>
           <h1>{session.user.universityName}</h1>
         </div>

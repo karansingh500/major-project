@@ -62,7 +62,8 @@
   color: var(--landing-text);
   font-size: 14px;
   font-weight: 700;
-  cursor: default;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .landing-nav-links button,

@@ -5,24 +5,15 @@ function hashCode(code) {
   return createHash('sha256').update(code).digest('hex')
 }
 
-export async function provisionUniversity(client, name, slug) {
-  const adminSetupCode = randomBytes(32).toString('hex')
-  const staffInviteCode = randomBytes(32).toString('hex')
-  const result = await client.query(
-    `INSERT INTO universities (name, slug, admin_setup_code_hash, staff_invite_code_hash)
-     VALUES ($1, $2, $3, $4)
-     RETURNING id, name, slug`,
-    [name, slug, hashCode(adminSetupCode), hashCode(staffInviteCode)],
-  )
-  const university = result.rows[0]
-
+export async function seedMenuItems(client, universityId) {
   for (const item of menuItems) {
     await client.query(
       `INSERT INTO menu_items
          (university_id, name, description, price, prep_time, category, tag, emoji, color, available)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+       ON CONFLICT (university_id, name) DO NOTHING`,
       [
-        university.id,
+        universityId,
         item.name,
         item.description,
         item.price,
@@ -35,6 +26,19 @@ export async function provisionUniversity(client, name, slug) {
       ],
     )
   }
+}
 
-  return { university, adminSetupCode, staffInviteCode }
+export async function provisionUniversity(client, name, slug) {
+  const staffInviteCode = randomBytes(32).toString('hex')
+  const result = await client.query(
+    `INSERT INTO universities (name, slug, staff_invite_code_hash)
+     VALUES ($1, $2, $3)
+     RETURNING id, name, slug`,
+    [name, slug, hashCode(staffInviteCode)],
+  )
+  const university = result.rows[0]
+
+  await seedMenuItems(client, university.id)
+
+  return { university, staffInviteCode }
 }

@@ -27,11 +27,9 @@ export function requireAuth(request, response, next) {
 
   try {
     request.user = jwt.verify(token, jwtSecret)
-    const isPlatformAdmin = request.user.role === 'platform_admin'
-      && request.user.universityId == null
-    const isUniversityUser = request.user.role !== 'platform_admin'
+    const isUniversityUser = ['student', 'kitchen', 'admin'].includes(request.user.role)
       && Boolean(request.user.universityId)
-    if (!isPlatformAdmin && !isUniversityUser) {
+    if (!isUniversityUser) {
       return response.status(401).json({ error: 'Authentication token is missing its university' })
     }
     return next()

@@ -2,9 +2,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import dotenv from 'dotenv'
-import { menuItems, users } from './data.js'
+import { users } from './data.js'
 import { hashPassword } from './passwords.js'
 import { createDatabasePool } from './databasePool.js'
+import { seedMenuItems } from './universityProvisioning.js'
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(currentDirectory, '../..')
@@ -75,33 +76,32 @@ try {
     console.log(`Database migration applied: ${migrationName}`)
   }
 
-  const { rows } = await database.query(
-    "SELECT id FROM universities WHERE slug = 'campusbite-demo'",
+  const { rows: universities } = await database.query(
+    'SELECT id FROM universities WHERE is_active = TRUE ORDER BY id',
   )
-  const universityId = rows[0].id
-  for (const item of menuItems) {
-    await database.query(
-      `INSERT INTO menu_items
-         (university_id, name, description, price, prep_time, category, tag, emoji, color, available)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-       ON CONFLICT (university_id, name) DO NOTHING`,
-      [
-        universityId,
-        item.name,
-        item.description,
-        item.price,
-        item.prepTime,
-        item.category,
-        item.tag,
-        item.emoji,
-        item.color,
-        item.available,
-      ],
-    )
+  const menuClient = await database.connect()
+  let menuTransactionOpen = false
+  try {
+    await menuClient.query('BEGIN')
+    menuTransactionOpen = true
+    for (const university of universities) {
+      await seedMenuItems(menuClient, university.id)
+    }
+    await menuClient.query('COMMIT')
+    menuTransactionOpen = false
+  } catch (error) {
+    if (menuTransactionOpen) await menuClient.query('ROLLBACK')
+    throw error
+  } finally {
+    menuClient.release()
   }
-  console.log('Sample menu seeded for CampusBite Demo University')
+  console.log(`Sample menu ensured for ${universities.length} active cafeterias`)
 
   if (process.env.NODE_ENV === 'development') {
+    const { rows: demoUniversities } = await database.query(
+      "SELECT id FROM universities WHERE slug = 'campusbite-demo'",
+    )
+    const universityId = demoUniversities[0]?.id
     for (const user of users) {
       const existingUser = await database.query(
         'SELECT id FROM app_users WHERE university_id = $1 AND lower(email) = lower($2)',

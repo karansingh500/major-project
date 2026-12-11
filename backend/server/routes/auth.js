@@ -1,12 +1,13 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { Router } from 'express'
 import { users } from '../data.js'
 import { database } from '../db.js'
 import { createToken } from '../middleware/auth.js'
 import { hashPassword, verifyPassword } from '../passwords.js'
+import { seedMenuItems } from '../universityProvisioning.js'
 
 const router = Router()
-const roles = ['student', 'kitchen', 'admin', 'platform_admin']
+const roles = ['student', 'kitchen', 'admin']
 
 function matchesInviteCode(value, storedHash, fallbackCode) {
   if (typeof value !== 'string') return false
@@ -33,6 +34,16 @@ function publicUser(user) {
   }
 }
 
+function universitySlug(name) {
+  const base = name.normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 120) || 'cafeteria'
+  return `${base}-${randomBytes(4).toString('hex')}`
+}
+
 router.post('/register', async (request, response) => {
   const body = request.body
   if (!body || typeof body !== 'object') {
@@ -43,6 +54,9 @@ router.post('/register', async (request, response) => {
   const normalizedName = typeof name === 'string' ? name.trim() : ''
   const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : ''
   const universityId = String(body.universityId ?? '')
+  const normalizedUniversityName = typeof body.universityName === 'string'
+    ? body.universityName.trim()
+    : ''
 
   if (!normalizedName || normalizedName.length > 120) {
     return response.status(400).json({ error: 'Name must be between 1 and 120 characters' })
@@ -56,14 +70,10 @@ router.post('/register', async (request, response) => {
   if (!roles.includes(role)) {
     return response.status(400).json({ error: 'Choose a valid account type' })
   }
-  if (role === 'platform_admin') {
-    if (universityId) {
-      return response.status(400).json({ error: 'Platform admin accounts cannot belong to a university' })
-    }
-    if (!matchesInviteCode(inviteCode, null, process.env.PLATFORM_ADMIN_SETUP_CODE)) {
-      return response.status(403).json({ error: 'A valid platform admin setup code is required' })
-    }
-  } else if (!/^[1-9]\d{0,18}$/.test(universityId)) {
+  if (role === 'admin' && (!normalizedUniversityName || normalizedUniversityName.length > 160)) {
+    return response.status(400).json({ error: 'Cafeteria name must be between 1 and 160 characters' })
+  }
+  if (role !== 'admin' && !/^[1-9]\d{0,18}$/.test(universityId)) {
     return response.status(400).json({ error: 'Choose a valid university' })
   }
 
@@ -75,23 +85,57 @@ router.post('/register', async (request, response) => {
     await client.query('BEGIN')
     transactionOpen = true
 
-    let university = null
-    if (role === 'platform_admin') {
-      await client.query('SELECT pg_advisory_xact_lock($1)', [908319])
-      const existingPlatformAdmin = await client.query(
-        "SELECT id FROM app_users WHERE role = 'platform_admin' LIMIT 1",
+    let university
+    if (role === 'admin') {
+      await client.query(
+        'SELECT pg_advisory_xact_lock(hashtextextended(lower($1), 0))',
+        [normalizedUniversityName],
       )
-      if (existingPlatformAdmin.rowCount > 0) {
+      const universityResult = await client.query(
+        `SELECT id, name, slug, staff_invite_code_hash
+         FROM universities
+         WHERE lower(name) = lower($1) AND is_active = TRUE
+         ORDER BY id
+         LIMIT 2
+         FOR UPDATE`,
+        [normalizedUniversityName],
+      )
+      if (universityResult.rowCount > 1) {
         await client.query('ROLLBACK')
         transactionOpen = false
-        return response.status(409).json({ error: 'Platform admin setup is already complete' })
+        return response.status(409).json({
+          error: 'Multiple cafeterias have that name. Contact support to choose the correct one.',
+        })
+      }
+
+      university = universityResult.rows[0]
+      if (university) {
+        const existingAdmin = await client.query(
+          "SELECT id FROM app_users WHERE role = 'admin' AND university_id = $1 LIMIT 1",
+          [university.id],
+        )
+        if (existingAdmin.rowCount > 0) {
+          await client.query('ROLLBACK')
+          transactionOpen = false
+          return response.status(409).json({
+            error: 'That cafeteria already has a partner account. Select it and sign in instead.',
+          })
+        }
+      } else {
+        const createdUniversity = await client.query(
+          `INSERT INTO universities (name, slug)
+           VALUES ($1, $2)
+           RETURNING id, name, slug`,
+          [normalizedUniversityName, universitySlug(normalizedUniversityName)],
+        )
+        university = createdUniversity.rows[0]
       }
     } else {
       const universityResult = await client.query(
-        `SELECT id, name, slug, admin_setup_code_hash, staff_invite_code_hash
+        `SELECT id, name, slug, staff_invite_code_hash
          FROM universities
          WHERE id = $1 AND is_active = TRUE
-         ${role === 'admin' ? 'FOR UPDATE' : ''}`,
+         ${role === 'kitchen' ? 'FOR UPDATE' : ''}`,
         [universityId],
       )
       university = universityResult.rows[0]
@@ -100,67 +144,41 @@ router.post('/register', async (request, response) => {
         transactionOpen = false
         return response.status(400).json({ error: 'Choose an active university' })
       }
+    }
 
-      if (
-        process.env.NODE_ENV === 'development'
-        && university.slug === 'campusbite-demo'
-        && users.some((candidate) => candidate.email.toLowerCase() === normalizedEmail)
-      ) {
-        await client.query('ROLLBACK')
-        transactionOpen = false
-        return response.status(409).json({ error: 'An account with this email already exists' })
-      }
+    if (
+      process.env.NODE_ENV === 'development'
+      && university.slug === 'campusbite-demo'
+      && users.some((candidate) => candidate.email.toLowerCase() === normalizedEmail)
+    ) {
+      await client.query('ROLLBACK')
+      transactionOpen = false
+      return response.status(409).json({ error: 'An account with this email already exists' })
+    }
 
-      if (
-        role === 'kitchen'
-        && !matchesInviteCode(
-          inviteCode,
-          university.staff_invite_code_hash,
-          university.slug === 'campusbite-demo' ? process.env.STAFF_REGISTRATION_CODE : null,
-        )
-      ) {
-        await client.query('ROLLBACK')
-        transactionOpen = false
-        return response.status(403).json({ error: 'A valid staff invitation code is required' })
-      }
+    if (
+      role === 'kitchen'
+      && !matchesInviteCode(
+        inviteCode,
+        university.staff_invite_code_hash,
+        university.slug === 'campusbite-demo' ? process.env.STAFF_REGISTRATION_CODE : null,
+      )
+    ) {
+      await client.query('ROLLBACK')
+      transactionOpen = false
+      return response.status(403).json({ error: 'A valid staff invitation code is required' })
+    }
 
-      if (role === 'admin') {
-        if (!matchesInviteCode(
-          inviteCode,
-          university.admin_setup_code_hash,
-          university.slug === 'campusbite-demo' ? process.env.ADMIN_BOOTSTRAP_CODE : null,
-        )) {
-          await client.query('ROLLBACK')
-          transactionOpen = false
-          return response.status(403).json({ error: 'A valid university admin setup code is required' })
-        }
-
-        const existingAdmin = await client.query(
-          "SELECT id FROM app_users WHERE role = 'admin' AND university_id = $1 LIMIT 1",
-          [universityId],
-        )
-        if (existingAdmin.rowCount > 0) {
-          await client.query('ROLLBACK')
-          transactionOpen = false
-          return response.status(409).json({
-            error: 'Admin setup is already complete for this university.',
-          })
-        }
-      }
+    if (role === 'admin') {
+      await seedMenuItems(client, university.id)
     }
 
     const result = await client.query(
       `INSERT INTO app_users (name, email, password_hash, role, university_id)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING id, name, email, role, university_id`,
-      [normalizedName, normalizedEmail, passwordHash, role, universityId || null],
+      [normalizedName, normalizedEmail, passwordHash, role, university.id],
     )
-    if (role === 'admin') {
-      await client.query(
-        'UPDATE universities SET admin_setup_code_hash = NULL WHERE id = $1',
-        [universityId],
-      )
-    }
     await client.query('COMMIT')
     transactionOpen = false
 
@@ -191,36 +209,28 @@ router.post('/login', async (request, response) => {
     typeof email !== 'string'
     || typeof password !== 'string'
     || !roles.includes(role)
-    || (role !== 'platform_admin' && !/^[1-9]\d{0,18}$/.test(universityId))
+    || !/^[1-9]\d{0,18}$/.test(universityId)
   ) {
     return response.status(401).json({ error: 'Email or password is incorrect' })
   }
 
   const normalizedEmail = email.trim().toLowerCase()
-  const result = role === 'platform_admin'
-    ? await database.query(
-      `SELECT id, name, email, password_hash, role, university_id,
-              NULL AS university_name
-       FROM app_users
-       WHERE lower(email) = $1 AND role = 'platform_admin' AND university_id IS NULL`,
-      [normalizedEmail],
-    )
-    : await database.query(
-      `SELECT u.id, u.name, u.email, u.password_hash, u.role,
-              u.university_id, university.name AS university_name
-       FROM app_users AS u
-       JOIN universities AS university ON university.id = u.university_id
-       WHERE lower(u.email) = $1 AND u.university_id = $2
-         AND u.role = $3 AND university.is_active = TRUE`,
-      [normalizedEmail, universityId, role],
-    )
+  const result = await database.query(
+    `SELECT u.id, u.name, u.email, u.password_hash, u.role,
+            u.university_id, university.name AS university_name
+     FROM app_users AS u
+     JOIN universities AS university ON university.id = u.university_id
+     WHERE lower(u.email) = $1 AND u.university_id = $2
+       AND u.role = $3 AND university.is_active = TRUE`,
+    [normalizedEmail, universityId, role],
+  )
   const storedUser = result.rows[0]
 
   if (storedUser) {
     if (!await verifyPassword(password, storedUser.password_hash)) {
       return response.status(401).json({ error: 'Email or password is incorrect' })
     }
-  } else if (process.env.NODE_ENV === 'development' && role !== 'platform_admin') {
+  } else if (process.env.NODE_ENV === 'development') {
     const universityResult = await database.query(
       `SELECT id, name, slug FROM universities
        WHERE id = $1 AND is_active = TRUE`,

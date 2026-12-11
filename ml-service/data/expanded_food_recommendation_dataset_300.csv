@@ -1,0 +1,301 @@
+user_id,item_id,rating,price,prep_time,category
+demo_veg_spicy,indian-001,3,85,8,Wraps
+demo_veg_spicy,indian-002,3,60,6,Quick bites
+demo_veg_spicy,indian-003,4,120,14,South Indian
+demo_veg_spicy,indian-004,3,70,4,Beverages
+demo_veg_spicy,indian-005,5,135,12,Healthy
+demo_veg_spicy,indian-006,4,45,3,Beverages
+demo_veg_sweet,indian-001,5,85,8,Wraps
+demo_veg_sweet,indian-002,3,60,6,Quick bites
+demo_veg_sweet,indian-003,4,120,14,South Indian
+demo_veg_sweet,indian-004,5,70,4,Beverages
+demo_veg_sweet,indian-005,3,135,12,Healthy
+demo_veg_sweet,indian-006,3,45,3,Beverages
+demo_nonveg_spicy,indian-001,2,85,8,Wraps
+demo_nonveg_spicy,indian-002,5,60,6,Quick bites
+demo_nonveg_spicy,indian-003,4,120,14,South Indian
+demo_nonveg_spicy,indian-004,3,70,4,Beverages
+demo_nonveg_spicy,indian-005,3,135,12,Healthy
+demo_nonveg_spicy,indian-006,4,45,3,Beverages
+demo_snack_fan,indian-001,4,85,8,Wraps
+demo_snack_fan,indian-002,5,60,6,Quick bites
+demo_snack_fan,indian-003,3,120,14,South Indian
+demo_snack_fan,indian-004,3,70,4,Beverages
+demo_snack_fan,indian-005,5,135,12,Healthy
+demo_snack_fan,indian-006,4,45,3,Beverages
+demo_healthy,indian-001,4,85,8,Wraps
+demo_healthy,indian-002,2,60,6,Quick bites
+demo_healthy,indian-003,5,120,14,South Indian
+demo_healthy,indian-004,3,70,4,Beverages
+demo_healthy,indian-005,5,135,12,Healthy
+demo_healthy,indian-006,4,45,3,Beverages
+demo_budget,indian-001,3,85,8,Wraps
+demo_budget,indian-002,5,60,6,Quick bites
+demo_budget,indian-003,2,120,14,South Indian
+demo_budget,indian-004,3,70,4,Beverages
+demo_budget,indian-005,3,135,12,Healthy
+demo_budget,indian-006,4,45,3,Beverages
+demo_fastfood,indian-001,5,85,8,Wraps
+demo_fastfood,indian-002,5,60,6,Quick bites
+demo_fastfood,indian-003,3,120,14,South Indian
+demo_fastfood,indian-004,4,70,4,Beverages
+demo_fastfood,indian-005,1,135,12,Healthy
+demo_fastfood,indian-006,5,45,3,Beverages
+demo_coffee,indian-001,3,85,8,Wraps
+demo_coffee,indian-002,3,60,6,Quick bites
+demo_coffee,indian-003,3,120,14,South Indian
+demo_coffee,indian-004,5,70,4,Beverages
+demo_coffee,indian-005,3,135,12,Healthy
+demo_coffee,indian-006,4,45,3,Beverages
+demo_foodie,indian-001,5,85,8,Wraps
+demo_foodie,indian-002,3,60,6,Quick bites
+demo_foodie,indian-003,5,120,14,South Indian
+demo_foodie,indian-004,5,70,4,Beverages
+demo_foodie,indian-005,4,135,12,Healthy
+demo_foodie,indian-006,4,45,3,Beverages
+demo_random,indian-001,1,85,8,Wraps
+demo_random,indian-002,4,60,6,Quick bites
+demo_random,indian-003,3,120,14,South Indian
+demo_random,indian-004,2,70,4,Beverages
+demo_random,indian-005,3,135,12,Healthy
+demo_random,indian-006,4,45,3,Beverages
+demo_user_11,indian-001,1,85,8,Wraps
+demo_user_11,indian-002,3,60,6,Quick bites
+demo_user_11,indian-003,4,120,14,South Indian
+demo_user_11,indian-004,2,70,4,Beverages
+demo_user_11,indian-005,2,135,12,Healthy
+demo_user_11,indian-006,3,45,3,Beverages
+demo_user_12,indian-001,2,85,8,Wraps
+demo_user_12,indian-002,2,60,6,Quick bites
+demo_user_12,indian-003,4,120,14,South Indian
+demo_user_12,indian-004,2,70,4,Beverages
+demo_user_12,indian-005,3,135,12,Healthy
+demo_user_12,indian-006,3,45,3,Beverages
+demo_user_13,indian-001,2,85,8,Wraps
+demo_user_13,indian-002,3,60,6,Quick bites
+demo_user_13,indian-003,2,120,14,South Indian
+demo_user_13,indian-004,3,70,4,Beverages
+demo_user_13,indian-005,5,135,12,Healthy
+demo_user_13,indian-006,3,45,3,Beverages
+demo_user_14,indian-001,5,85,8,Wraps
+demo_user_14,indian-002,5,60,6,Quick bites
+demo_user_14,indian-003,2,120,14,South Indian
+demo_user_14,indian-004,4,70,4,Beverages
+demo_user_14,indian-005,5,135,12,Healthy
+demo_user_14,indian-006,3,45,3,Beverages
+demo_user_15,indian-001,4,85,8,Wraps
+demo_user_15,indian-002,2,60,6,Quick bites
+demo_user_15,indian-003,3,120,14,South Indian
+demo_user_15,indian-004,3,70,4,Beverages
+demo_user_15,indian-005,3,135,12,Healthy
+demo_user_15,indian-006,2,45,3,Beverages
+demo_user_16,indian-001,5,85,8,Wraps
+demo_user_16,indian-002,2,60,6,Quick bites
+demo_user_16,indian-003,4,120,14,South Indian
+demo_user_16,indian-004,4,70,4,Beverages
+demo_user_16,indian-005,3,135,12,Healthy
+demo_user_16,indian-006,2,45,3,Beverages
+demo_user_17,indian-001,5,85,8,Wraps
+demo_user_17,indian-002,1,60,6,Quick bites
+demo_user_17,indian-003,5,120,14,South Indian
+demo_user_17,indian-004,2,70,4,Beverages
+demo_user_17,indian-005,5,135,12,Healthy
+demo_user_17,indian-006,4,45,3,Beverages
+demo_user_18,indian-001,4,85,8,Wraps
+demo_user_18,indian-002,3,60,6,Quick bites
+demo_user_18,indian-003,2,120,14,South Indian
+demo_user_18,indian-004,3,70,4,Beverages
+demo_user_18,indian-005,4,135,12,Healthy
+demo_user_18,indian-006,2,45,3,Beverages
+demo_user_19,indian-001,2,85,8,Wraps
+demo_user_19,indian-002,2,60,6,Quick bites
+demo_user_19,indian-003,5,120,14,South Indian
+demo_user_19,indian-004,4,70,4,Beverages
+demo_user_19,indian-005,5,135,12,Healthy
+demo_user_19,indian-006,5,45,3,Beverages
+demo_user_20,indian-001,3,85,8,Wraps
+demo_user_20,indian-002,3,60,6,Quick bites
+demo_user_20,indian-003,5,120,14,South Indian
+demo_user_20,indian-004,3,70,4,Beverages
+demo_user_20,indian-005,4,135,12,Healthy
+demo_user_20,indian-006,3,45,3,Beverages
+demo_user_21,indian-001,2,85,8,Wraps
+demo_user_21,indian-002,3,60,6,Quick bites
+demo_user_21,indian-003,3,120,14,South Indian
+demo_user_21,indian-004,5,70,4,Beverages
+demo_user_21,indian-005,5,135,12,Healthy
+demo_user_21,indian-006,5,45,3,Beverages
+demo_user_22,indian-001,2,85,8,Wraps
+demo_user_22,indian-002,5,60,6,Quick bites
+demo_user_22,indian-003,2,120,14,South Indian
+demo_user_22,indian-004,2,70,4,Beverages
+demo_user_22,indian-005,2,135,12,Healthy
+demo_user_22,indian-006,4,45,3,Beverages
+demo_user_23,indian-001,5,85,8,Wraps
+demo_user_23,indian-002,4,60,6,Quick bites
+demo_user_23,indian-003,3,120,14,South Indian
+demo_user_23,indian-004,3,70,4,Beverages
+demo_user_23,indian-005,4,135,12,Healthy
+demo_user_23,indian-006,3,45,3,Beverages
+demo_user_24,indian-001,5,85,8,Wraps
+demo_user_24,indian-002,5,60,6,Quick bites
+demo_user_24,indian-003,5,120,14,South Indian
+demo_user_24,indian-004,3,70,4,Beverages
+demo_user_24,indian-005,3,135,12,Healthy
+demo_user_24,indian-006,4,45,3,Beverages
+demo_user_25,indian-001,3,85,8,Wraps
+demo_user_25,indian-002,4,60,6,Quick bites
+demo_user_25,indian-003,5,120,14,South Indian
+demo_user_25,indian-004,5,70,4,Beverages
+demo_user_25,indian-005,4,135,12,Healthy
+demo_user_25,indian-006,3,45,3,Beverages
+demo_user_26,indian-001,3,85,8,Wraps
+demo_user_26,indian-002,5,60,6,Quick bites
+demo_user_26,indian-003,2,120,14,South Indian
+demo_user_26,indian-004,1,70,4,Beverages
+demo_user_26,indian-005,2,135,12,Healthy
+demo_user_26,indian-006,3,45,3,Beverages
+demo_user_27,indian-001,4,85,8,Wraps
+demo_user_27,indian-002,5,60,6,Quick bites
+demo_user_27,indian-003,2,120,14,South Indian
+demo_user_27,indian-004,5,70,4,Beverages
+demo_user_27,indian-005,5,135,12,Healthy
+demo_user_27,indian-006,5,45,3,Beverages
+demo_user_28,indian-001,4,85,8,Wraps
+demo_user_28,indian-002,2,60,6,Quick bites
+demo_user_28,indian-003,2,120,14,South Indian
+demo_user_28,indian-004,4,70,4,Beverages
+demo_user_28,indian-005,5,135,12,Healthy
+demo_user_28,indian-006,2,45,3,Beverages
+demo_user_29,indian-001,4,85,8,Wraps
+demo_user_29,indian-002,5,60,6,Quick bites
+demo_user_29,indian-003,3,120,14,South Indian
+demo_user_29,indian-004,5,70,4,Beverages
+demo_user_29,indian-005,1,135,12,Healthy
+demo_user_29,indian-006,5,45,3,Beverages
+demo_user_30,indian-001,3,85,8,Wraps
+demo_user_30,indian-002,2,60,6,Quick bites
+demo_user_30,indian-003,4,120,14,South Indian
+demo_user_30,indian-004,2,70,4,Beverages
+demo_user_30,indian-005,2,135,12,Healthy
+demo_user_30,indian-006,5,45,3,Beverages
+demo_user_31,indian-001,3,85,8,Wraps
+demo_user_31,indian-002,2,60,6,Quick bites
+demo_user_31,indian-003,4,120,14,South Indian
+demo_user_31,indian-004,5,70,4,Beverages
+demo_user_31,indian-005,2,135,12,Healthy
+demo_user_31,indian-006,2,45,3,Beverages
+demo_user_32,indian-001,4,85,8,Wraps
+demo_user_32,indian-002,4,60,6,Quick bites
+demo_user_32,indian-003,2,120,14,South Indian
+demo_user_32,indian-004,2,70,4,Beverages
+demo_user_32,indian-005,4,135,12,Healthy
+demo_user_32,indian-006,3,45,3,Beverages
+demo_user_33,indian-001,3,85,8,Wraps
+demo_user_33,indian-002,5,60,6,Quick bites
+demo_user_33,indian-003,2,120,14,South Indian
+demo_user_33,indian-004,3,70,4,Beverages
+demo_user_33,indian-005,3,135,12,Healthy
+demo_user_33,indian-006,5,45,3,Beverages
+demo_user_34,indian-001,3,85,8,Wraps
+demo_user_34,indian-002,5,60,6,Quick bites
+demo_user_34,indian-003,4,120,14,South Indian
+demo_user_34,indian-004,2,70,4,Beverages
+demo_user_34,indian-005,3,135,12,Healthy
+demo_user_34,indian-006,4,45,3,Beverages
+demo_user_35,indian-001,5,85,8,Wraps
+demo_user_35,indian-002,4,60,6,Quick bites
+demo_user_35,indian-003,5,120,14,South Indian
+demo_user_35,indian-004,5,70,4,Beverages
+demo_user_35,indian-005,2,135,12,Healthy
+demo_user_35,indian-006,4,45,3,Beverages
+demo_user_36,indian-001,3,85,8,Wraps
+demo_user_36,indian-002,3,60,6,Quick bites
+demo_user_36,indian-003,4,120,14,South Indian
+demo_user_36,indian-004,1,70,4,Beverages
+demo_user_36,indian-005,4,135,12,Healthy
+demo_user_36,indian-006,3,45,3,Beverages
+demo_user_37,indian-001,2,85,8,Wraps
+demo_user_37,indian-002,3,60,6,Quick bites
+demo_user_37,indian-003,2,120,14,South Indian
+demo_user_37,indian-004,3,70,4,Beverages
+demo_user_37,indian-005,2,135,12,Healthy
+demo_user_37,indian-006,2,45,3,Beverages
+demo_user_38,indian-001,4,85,8,Wraps
+demo_user_38,indian-002,2,60,6,Quick bites
+demo_user_38,indian-003,3,120,14,South Indian
+demo_user_38,indian-004,4,70,4,Beverages
+demo_user_38,indian-005,5,135,12,Healthy
+demo_user_38,indian-006,2,45,3,Beverages
+demo_user_39,indian-001,2,85,8,Wraps
+demo_user_39,indian-002,5,60,6,Quick bites
+demo_user_39,indian-003,2,120,14,South Indian
+demo_user_39,indian-004,5,70,4,Beverages
+demo_user_39,indian-005,5,135,12,Healthy
+demo_user_39,indian-006,3,45,3,Beverages
+demo_user_40,indian-001,2,85,8,Wraps
+demo_user_40,indian-002,1,60,6,Quick bites
+demo_user_40,indian-003,5,120,14,South Indian
+demo_user_40,indian-004,4,70,4,Beverages
+demo_user_40,indian-005,5,135,12,Healthy
+demo_user_40,indian-006,5,45,3,Beverages
+demo_user_41,indian-001,4,85,8,Wraps
+demo_user_41,indian-002,3,60,6,Quick bites
+demo_user_41,indian-003,2,120,14,South Indian
+demo_user_41,indian-004,2,70,4,Beverages
+demo_user_41,indian-005,5,135,12,Healthy
+demo_user_41,indian-006,4,45,3,Beverages
+demo_user_42,indian-001,2,85,8,Wraps
+demo_user_42,indian-002,4,60,6,Quick bites
+demo_user_42,indian-003,4,120,14,South Indian
+demo_user_42,indian-004,3,70,4,Beverages
+demo_user_42,indian-005,5,135,12,Healthy
+demo_user_42,indian-006,3,45,3,Beverages
+demo_user_43,indian-001,5,85,8,Wraps
+demo_user_43,indian-002,3,60,6,Quick bites
+demo_user_43,indian-003,4,120,14,South Indian
+demo_user_43,indian-004,5,70,4,Beverages
+demo_user_43,indian-005,3,135,12,Healthy
+demo_user_43,indian-006,2,45,3,Beverages
+demo_user_44,indian-001,5,85,8,Wraps
+demo_user_44,indian-002,2,60,6,Quick bites
+demo_user_44,indian-003,3,120,14,South Indian
+demo_user_44,indian-004,3,70,4,Beverages
+demo_user_44,indian-005,3,135,12,Healthy
+demo_user_44,indian-006,3,45,3,Beverages
+demo_user_45,indian-001,4,85,8,Wraps
+demo_user_45,indian-002,5,60,6,Quick bites
+demo_user_45,indian-003,5,120,14,South Indian
+demo_user_45,indian-004,4,70,4,Beverages
+demo_user_45,indian-005,3,135,12,Healthy
+demo_user_45,indian-006,5,45,3,Beverages
+demo_user_46,indian-001,2,85,8,Wraps
+demo_user_46,indian-002,3,60,6,Quick bites
+demo_user_46,indian-003,5,120,14,South Indian
+demo_user_46,indian-004,2,70,4,Beverages
+demo_user_46,indian-005,5,135,12,Healthy
+demo_user_46,indian-006,5,45,3,Beverages
+demo_user_47,indian-001,5,85,8,Wraps
+demo_user_47,indian-002,5,60,6,Quick bites
+demo_user_47,indian-003,5,120,14,South Indian
+demo_user_47,indian-004,5,70,4,Beverages
+demo_user_47,indian-005,3,135,12,Healthy
+demo_user_47,indian-006,3,45,3,Beverages
+demo_user_48,indian-001,3,85,8,Wraps
+demo_user_48,indian-002,4,60,6,Quick bites
+demo_user_48,indian-003,2,120,14,South Indian
+demo_user_48,indian-004,1,70,4,Beverages
+demo_user_48,indian-005,5,135,12,Healthy
+demo_user_48,indian-006,1,45,3,Beverages
+demo_user_49,indian-001,1,85,8,Wraps
+demo_user_49,indian-002,5,60,6,Quick bites
+demo_user_49,indian-003,4,120,14,South Indian
+demo_user_49,indian-004,2,70,4,Beverages
+demo_user_49,indian-005,2,135,12,Healthy
+demo_user_49,indian-006,3,45,3,Beverages
+demo_user_50,indian-001,1,85,8,Wraps
+demo_user_50,indian-002,3,60,6,Quick bites
+demo_user_50,indian-003,3,120,14,South Indian
+demo_user_50,indian-004,5,70,4,Beverages
+demo_user_50,indian-005,2,135,12,Healthy
+demo_user_50,indian-006,3,45,3,Beverages

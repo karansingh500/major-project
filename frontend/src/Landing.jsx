@@ -56,16 +56,15 @@ export default function Landing({ onEnterApp }) {
       <div className="landing-glow" aria-hidden="true" />
       <div className="landing-shell">
         <nav className="landing-nav" aria-label="Landing navigation">
-          <div className="landing-brand">
+          <a className="landing-brand" href="/" aria-label="CampusBite home">
             <span className="landing-brand-mark" aria-hidden="true">✦</span>
             <span>CampusBite</span>
-          </div>
+          </a>
 
           <div className="landing-nav-links">
             <button type="button" onClick={() => enterApp('student')}>Student Login</button>
             <button type="button" onClick={() => enterApp('kitchen')}>Kitchen Dashboard</button>
             <button className="landing-nav-admin" type="button" onClick={() => enterApp('admin')}>Cafeteria Partner</button>
-            <button className="landing-nav-admin" type="button" onClick={() => enterApp('platform_admin')}>Owner Console</button>
           </div>
         </nav>
 

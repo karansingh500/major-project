@@ -1,9 +1,9 @@
 # CampusBite
 
 CampusBite is a university cafeteria platform for browsing menus, ordering meals,
-and managing cafeteria operations. It includes student, kitchen, university
-admin, and platform admin experiences, with optional machine-learning features
-for meal recommendations and cafeteria planning.
+and managing cafeteria operations. It includes student, kitchen, and university
+admin experiences, with optional machine-learning features for meal
+recommendations and cafeteria planning.
 
 ## Features
 
@@ -13,7 +13,6 @@ for meal recommendations and cafeteria planning.
   updates.
 - **University admin dashboard:** manage the university menu, users, and staff
   invitation code.
-- **Platform admin dashboard:** create universities and view tenant totals.
 - **Cafeteria ML service:** train and serve meal recommendations, preparation
   time predictions, demand forecasts, and feedback sentiment analysis.
 - **Timetable-aware suggestions:** timetable images are read in the browser;
@@ -111,14 +110,26 @@ service health endpoint is `http://localhost:8000/health`.
 The frontend uses `VITE_API_URL` and `VITE_ML_API_URL` when provided; by default
 they point to the local backend and ML service URLs above.
 
-## Platform owner setup
+## Add a university
 
-Before creating the first platform owner, set a private
-`PLATFORM_ADMIN_SETUP_CODE` in `.env.local`. Start the backend, open **Platform
-Admin** in the app, and choose **Set up platform owner**. After registration,
-remove the setup code from `.env.local` and restart the backend. The platform
-owner can then create universities and share each generated one-time first-admin
-code securely with that university's administrator.
+From the **Cafeteria Partner** dashboard, open **Add university** and enter a
+name and URL slug. This creates a university with the sample menu and displays
+a one-time staff invitation code. A partner can then register by entering the
+same cafeteria name; the first partner account is attached to that university.
+
+Alternatively, from the project root, run:
+
+```powershell
+npm --prefix backend run university:create -- "Example University" example-university
+```
+
+New partners can register through **Cafeteria Partner** by entering their name
+and cafeteria name. Registration creates the cafeteria and partner-admin
+account immediately, without an approval step, and initializes the six-item
+sample menu. The migration command also adds any missing sample items to all
+active cafeterias without replacing existing items. These are demo listings;
+partners should update availability and pricing to match their real offerings.
+Only allow signups from people you trust to create and administer a cafeteria.
 
 ## ML service
 
@@ -138,7 +149,7 @@ example training and prediction requests.
 | `npm run build:frontend` | Build the frontend for production |
 | `npm run lint:frontend` | Lint the frontend |
 | `npm --prefix backend run db:migrate` | Apply pending database migrations |
-| `npm --prefix backend run university:create -- "Example University" example-university` | Create a university and generate setup codes |
+| `npm --prefix backend run university:create -- "Example University" example-university` | Create a university and generate a staff invitation code |
 
 ## Security notes
 
@@ -148,4 +159,5 @@ example training and prediction requests.
 - Do not commit uploaded datasets or generated model artifacts unless they have
   been reviewed and are intended to be public.
 - Email verification and unique, per-person staff invitations are not currently
-  implemented; consider these before opening registration broadly in production.
+  implemented. Cafeteria partner signup is open and activates the new cafeteria
+  immediately, so add verification or approval before exposing it publicly.

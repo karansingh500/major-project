@@ -3,7 +3,6 @@ import './App.css'
 import AdminDashboard from './AdminDashboard.jsx'
 import Landing from './Landing.jsx'
 import KitchenDashboard from './KitchenDashboard.jsx'
-import PlatformAdminDashboard from './PlatformAdminDashboard.jsx'
 import TimetableUpload from './TimetableUpload.jsx'
 import { apiRequest, readJsonResponse } from './api.js'
 
@@ -102,10 +101,7 @@ function App() {
     try {
       const savedSession = JSON.parse(localStorage.getItem('campusbite-session'))
       const savedUser = savedSession?.user
-      const isValidSession = savedUser?.role === 'platform_admin'
-        ? savedUser.universityId == null
-        : Boolean(savedUser?.universityId)
-      if (!isValidSession) {
+      if (!savedUser?.universityId) {
         localStorage.removeItem('campusbite-session')
         return null
       }
@@ -117,6 +113,7 @@ function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [fullName, setFullName] = useState('')
+  const [universityName, setUniversityName] = useState('')
   const [inviteCode, setInviteCode] = useState('')
   const [isRegistering, setIsRegistering] = useState(false)
   const [loginError, setLoginError] = useState('')
@@ -279,11 +276,11 @@ function App() {
           email,
           password,
           role: activeRole,
-          ...(activeRole !== 'platform_admin' && { universityId: selectedUniversityId }),
+          universityId: activeRole === 'admin' && isRegistering ? undefined : selectedUniversityId,
           ...(isRegistering && {
             name: fullName,
-            role: activeRole,
-            inviteCode: activeRole === 'student' ? undefined : inviteCode,
+            universityName: activeRole === 'admin' ? universityName : undefined,
+            inviteCode: activeRole === 'kitchen' ? inviteCode : undefined,
           }),
         }),
       })
@@ -308,6 +305,7 @@ function App() {
       setCancellingOrderId(null)
       setPassword('')
       setFullName('')
+      setUniversityName('')
       setInviteCode('')
     } catch (error) {
       setLoginError(error instanceof Error ? error.message : 'Unable to complete your request')
@@ -320,6 +318,7 @@ function App() {
     setIsRegistering((currentMode) => !currentMode)
     setLoginError('')
     setPassword('')
+    setUniversityName('')
     setInviteCode('')
   }
 
@@ -557,6 +556,11 @@ function App() {
     setShowLanding(false)
   }
 
+  function handleGoHome() {
+    setActiveTab('Menu')
+    setShowLanding(true)
+  }
+
   if (showLanding) {
     return <Landing onEnterApp={handleEnterApp} />
   }
@@ -566,7 +570,15 @@ function App() {
       <main className="login-shell">
         <section className="landing-card">
           <div className="landing-story">
-            <a className="brand login-brand" href="/" aria-label="CampusBite home">
+            <a
+              className="brand login-brand"
+              href="/"
+              onClick={(event) => {
+                event.preventDefault()
+                handleGoHome()
+              }}
+              aria-label="CampusBite home"
+            >
               <span className="brand-mark">✦</span>
               <span>campus<span>bite</span></span>
             </a>
@@ -589,24 +601,35 @@ function App() {
             <p className="eyebrow">{isRegistering ? 'CREATE YOUR ACCOUNT' : 'WELCOME BACK'}</p>
             <h2>
               {isRegistering
-                ? `Create ${activeRole === 'kitchen' ? 'staff' : activeRole.replace('_', ' ')} account`
+                ? activeRole === 'admin'
+                  ? 'Create cafeteria partner account'
+                  : `Create ${activeRole === 'kitchen' ? 'staff' : activeRole.replace('_', ' ')} account`
                 : activeRole === 'student'
                   ? 'Student sign in'
-                  : activeRole === 'platform_admin'
-                    ? 'Sign in to platform admin'
-                    : `Sign in to ${activeRole} console`}
+                  : `Sign in to ${activeRole} console`}
             </h2>
             <p className="login-subheading">
               {isRegistering
-                ? activeRole === 'platform_admin'
-                  ? 'Create the platform owner account with the setup code.'
+                ? activeRole === 'admin'
+                  ? 'Enter your cafeteria name to create its partner account.'
                   : 'Create an account to continue to the cafeteria.'
-                : activeRole === 'platform_admin'
-                  ? 'Sign in to onboard cafeterias and manage the platform.'
-                  : 'Use your cafeteria account to browse the menu and track orders.'}
+                : 'Use your cafeteria account to browse the menu and track orders.'}
             </p>
             <form onSubmit={handleLogin}>
-              {activeRole !== 'platform_admin' && (
+              {activeRole === 'admin' && isRegistering ? (
+                <>
+                  <label htmlFor="university-name">Cafeteria name</label>
+                  <input
+                    id="university-name"
+                    type="text"
+                    value={universityName}
+                    onChange={(event) => setUniversityName(event.target.value)}
+                    autoComplete="organization"
+                    maxLength={160}
+                    required
+                  />
+                </>
+              ) : (
                 <>
                   <label htmlFor="university">Cafeteria</label>
                   <select
@@ -622,7 +645,7 @@ function App() {
                   </select>
                   {universitiesError && <p className="login-error" role="alert">{universitiesError}</p>}
                   {universities.length === 0 && !universitiesError && (
-                    <p className="auth-note">No cafeterias are set up yet. Contact the platform owner.</p>
+                    <p className="auth-note">No cafeterias are set up yet. Ask your deployment administrator to add one.</p>
                   )}
                 </>
               )}
@@ -650,15 +673,9 @@ function App() {
                 autoComplete="email"
                 required
               />
-              {isRegistering && activeRole !== 'student' && (
+              {isRegistering && activeRole === 'kitchen' && (
                 <>
-                  <label htmlFor="invite-code">
-                    {activeRole === 'admin'
-                      ? 'Admin setup code'
-                      : activeRole === 'platform_admin'
-                        ? 'Platform owner setup code'
-                        : 'Staff invitation code'}
-                  </label>
+                  <label htmlFor="invite-code">Staff invitation code</label>
                   <input
                     id="invite-code"
                     type="password"
@@ -682,15 +699,14 @@ function App() {
                 required
               />
               {isRegistering && activeRole === 'admin' && (
-                <p className="auth-note">The setup code creates the first partner account for this cafeteria only and is invalidated after use.</p>
-              )}
-              {isRegistering && activeRole === 'platform_admin' && (
-                <p className="auth-note">Only the first platform owner can register. Keep the setup code private and remove it after setup.</p>
+                <p className="auth-note">Your cafeteria and partner account will be created immediately.</p>
               )}
               {loginError && <p className="login-error" role="alert">{loginError}</p>}
               <button
                 className="checkout-button login-button"
-                disabled={isSubmittingAuth || (activeRole !== 'platform_admin' && (!selectedUniversityId || universities.length === 0))}
+                disabled={isSubmittingAuth || (activeRole === 'admin' && isRegistering
+                  ? !universityName.trim()
+                  : !selectedUniversityId || universities.length === 0)}
                 type="submit"
               >
                 {isSubmittingAuth
@@ -701,21 +717,15 @@ function App() {
             <p className="auth-toggle">
               {isRegistering
                 ? 'Already have an account?'
-                : activeRole === 'admin' || activeRole === 'platform_admin' ? 'Platform account?' : 'New to CampusBite?'}
+                : activeRole === 'admin' ? 'New cafeteria partner?' : 'New to CampusBite?'}
               <button type="button" onClick={toggleAuthMode}>
                 {isRegistering
                   ? 'Sign in'
                   : activeRole === 'admin'
-                    ? 'Set up first admin'
-                    : activeRole === 'platform_admin' ? 'Set up platform owner' : 'Register'}
+                    ? 'Register cafeteria'
+                    : 'Register'}
               </button>
             </p>
-            {activeRole === 'admin' && !isRegistering && (
-              <p className="auth-note">Admin setup requires an owner-issued code and is available only until the first admin account is created.</p>
-            )}
-            {activeRole === 'platform_admin' && !isRegistering && (
-              <p className="auth-note">Only the platform owner can add cafeterias. Owner setup is a one-time process.</p>
-            )}
             {import.meta.env.DEV && !isRegistering && activeRole === 'student' && (
               <p className="demo-hint">Demo account · karan@example.com</p>
             )}
@@ -725,14 +735,11 @@ function App() {
     )
   }
 
-  if (session.user.role === 'platform_admin') {
-    return <PlatformAdminDashboard session={session} onLogout={handleLogout} />
-  }
   if (session.user.role === 'admin') {
-    return <AdminDashboard session={session} onLogout={handleLogout} />
+    return <AdminDashboard session={session} onLogout={handleLogout} onHome={handleGoHome} />
   }
   if (session.user.role === 'kitchen') {
-    return <KitchenDashboard session={session} onLogout={handleLogout} />
+    return <KitchenDashboard session={session} onLogout={handleLogout} onHome={handleGoHome} />
   }
 
   const firstName = session.user.name.split(' ')[0]
@@ -747,7 +754,7 @@ function App() {
           href="/"
           onClick={(event) => {
             event.preventDefault()
-            setShowLanding(true)
+            handleGoHome()
           }}
           aria-label="CampusBite home"
         >
@@ -1063,7 +1070,13 @@ function App() {
             {aiError && <p className="ai-error" role="alert">{aiError}</p>}
             {recommendations.length > 0 && (
               <div className="ai-results"><p className="ai-result-label">YOUR BEST MATCHES</p>{recommendations.map((recommendation) => {
-                const item = menuItems.find((candidate) => String(candidate.id) === String(recommendation.item_id))
+                const recommendationName = typeof recommendation.name === 'string'
+                  ? recommendation.name.toLowerCase()
+                  : ''
+                const item = menuItems.find((candidate) => (
+                  String(candidate.id) === String(recommendation.item_id)
+                  || (recommendationName && candidate.name.toLowerCase() === recommendationName)
+                ))
                 return <div className="ai-result" key={recommendation.item_id}><span className={`cart-emoji ${item?.color || 'green'}`}>{item?.emoji || '🍽️'}</span><div><strong>{item?.name || recommendation.item_id}</strong><p>₹{recommendation.price} · {recommendation.prep_time} min prep</p></div><button className="add-button" disabled={!item || (cart.find((cartItem) => cartItem.id === item.id)?.quantity || 0) >= 20} onClick={() => item && addToCart(item)} type="button">{item ? 'Add' : 'Unavailable'}</button></div>
               })}</div>
             )}

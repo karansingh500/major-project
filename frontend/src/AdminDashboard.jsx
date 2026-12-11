@@ -16,13 +16,17 @@ const newMenuItem = {
   color: 'green',
 }
 
-export default function AdminDashboard({ session, onLogout }) {
+const newUniversity = { name: '', slug: '' }
+
+export default function AdminDashboard({ session, onLogout, onHome }) {
   const [activeSection, setActiveSection] = useState('Overview')
   const [summary, setSummary] = useState(null)
   const [menuItems, setMenuItems] = useState([])
   const [orders, setOrders] = useState([])
   const [users, setUsers] = useState([])
   const [itemForm, setItemForm] = useState(newMenuItem)
+  const [universityForm, setUniversityForm] = useState(newUniversity)
+  const [createdUniversity, setCreatedUniversity] = useState(null)
   const [staffInviteCode, setStaffInviteCode] = useState('')
   const [error, setError] = useState('')
   const [isLoaded, setIsLoaded] = useState(false)
@@ -122,6 +126,22 @@ export default function AdminDashboard({ session, onLogout }) {
     }
   }
 
+  async function createUniversity(event) {
+    event.preventDefault()
+    setError('')
+    setCreatedUniversity(null)
+    try {
+      const result = await apiRequest(session, '/api/admin/universities', {
+        method: 'POST',
+        body: JSON.stringify(universityForm),
+      })
+      setCreatedUniversity(result)
+      setUniversityForm(newUniversity)
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'Unable to add university')
+    }
+  }
+
   function updateMenuField(itemId, field, value) {
     setMenuItems((current) => current.map((item) => (
       item.id === itemId ? { ...item, [field]: value } : item
@@ -131,7 +151,14 @@ export default function AdminDashboard({ session, onLogout }) {
   return (
     <main className="dashboard-shell">
       <header className="dashboard-header">
-        <div>
+        <div className="dashboard-brand-group">
+          <a className="brand dashboard-brand" href="/" onClick={(event) => {
+            event.preventDefault()
+            onHome()
+          }} aria-label="CampusBite home">
+            <span className="brand-mark">✦</span>
+            <span>campus<span>bite</span></span>
+          </a>
           <p className="eyebrow">CAFETERIA PARTNER</p>
           <h1>{session.user.universityName}</h1>
         </div>
@@ -142,7 +169,7 @@ export default function AdminDashboard({ session, onLogout }) {
       </header>
 
       <nav className="dashboard-tabs" aria-label="Admin dashboard sections">
-        {['Overview', 'Menu', 'Orders', 'Users'].map((section) => (
+        {['Overview', 'Menu', 'Orders', 'Users', 'Add university'].map((section) => (
           <button
             className={activeSection === section ? 'dashboard-tab active' : 'dashboard-tab'}
             key={section}
@@ -180,6 +207,27 @@ export default function AdminDashboard({ session, onLogout }) {
                 ))}
               </div>
               <p className="dashboard-hint">This dashboard only shows data for {session.user.universityName}.</p>
+            </section>
+          )}
+
+          {activeSection === 'Add university' && (
+            <section>
+              <div className="dashboard-heading">
+                <div><p className="eyebrow">GROW THE NETWORK</p><h2>Add a university</h2></div>
+              </div>
+              <form className="dashboard-form" onSubmit={createUniversity}>
+                <label>University name<input value={universityForm.name} maxLength={160} onChange={(event) => setUniversityForm((current) => ({ ...current, name: event.target.value }))} required /></label>
+                <label>URL slug<input value={universityForm.slug} pattern="[a-z0-9]+(-[a-z0-9]+)*" onChange={(event) => setUniversityForm((current) => ({ ...current, slug: event.target.value }))} placeholder="example-university" required /></label>
+                <button className="dashboard-primary" type="submit">Add university</button>
+              </form>
+              {createdUniversity && (
+                <div className="dashboard-secret" role="status">
+                  <h3>{createdUniversity.university.name} is ready</h3>
+                  <strong>Staff invitation code</strong>
+                  <code>{createdUniversity.staffInviteCode}</code>
+                  <p>The partner can register by entering this cafeteria name. Copy and share the staff code securely; it cannot be retrieved later.</p>
+                </div>
+              )}
             </section>
           )}
 

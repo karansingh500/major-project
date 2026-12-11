@@ -60,6 +60,20 @@ curl -X POST http://localhost:8000/recommend ^
   -d "{\"user_id\":\"student-1\",\"break_minutes\":15,\"budget\":150,\"limit\":5}"
 ```
 
+## Train with both demo datasets
+
+From the project root, run:
+
+```powershell
+ml-service\.venv\Scripts\python.exe ml-service\train_recommender.py
+```
+
+This combines the original Indian-food ratings with
+`expanded_food_recommendation_dataset_300.csv` and replaces the local
+`artifacts/recommender.joblib` used by `/recommend`. The six new foods receive
+distinct item IDs so their ratings are not mixed with the original catalog;
+their names are retained for matching recommendations to the sample menu.
+
 ## Demand forecasting
 
 Required training columns:

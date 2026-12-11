@@ -16,7 +16,7 @@ REQUIRED_COLUMNS = {
     "prep_time",
     "category",
 }
-OPTIONAL_COLUMNS = {"nutrition_score"}
+OPTIONAL_COLUMNS = {"nutrition_score", "name"}
 
 
 @dataclass
@@ -56,6 +56,8 @@ class HybridRecommender:
             "category",
             "nutrition_score",
         ]
+        if "name" in frame.columns:
+            item_columns.insert(1, "name")
         items = frame[item_columns].drop_duplicates("item_id").reset_index(drop=True)
         user_ratings = {
             str(user_id): group.set_index("item_id")["rating"].to_dict()

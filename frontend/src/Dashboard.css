@@ -16,6 +16,8 @@
 }
 
 .dashboard-header h1 { font-size: 25px; }
+.dashboard-brand-group { display: grid; justify-items: start; gap: 4px; }
+.dashboard-brand { margin-bottom: 4px; font-size: 18px; }
 .dashboard-account { display: flex; align-items: center; gap: 18px; color: #d4d4d8; font-size: 13px; }
 .dashboard-tabs { display: flex; gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--border); }
 .dashboard-tab, .dashboard-primary, .dashboard-secondary, .dashboard-danger {
@@ -51,7 +53,7 @@
 .dashboard-stat span, .dashboard-hint, .dashboard-message { color: #a1a1aa; font-size: 13px; }
 .dashboard-stat strong { font: 700 28px 'Space Grotesk', sans-serif; }
 .dashboard-hint { margin-top: 18px; }
-.dashboard-form, .dashboard-menu-item, .dashboard-order, .dashboard-user, .dashboard-university {
+.dashboard-form, .dashboard-menu-item, .dashboard-order, .dashboard-user {
   border: 1px solid var(--border);
   border-radius: 15px;
   background: rgba(24, 24, 27, 0.78);
@@ -78,25 +80,17 @@
 .dashboard-checkbox { display: flex !important; align-items: center; gap: 8px !important; min-height: 36px; }
 .dashboard-checkbox input { width: auto; accent-color: #f97316; }
 .dashboard-row-actions { display: flex; grid-column: 1 / -1; gap: 8px; justify-content: end; }
-.dashboard-order, .dashboard-user, .dashboard-university { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; }
-.dashboard-order strong, .dashboard-user strong, .dashboard-university strong { color: #fafafa; font-size: 13px; }
-.dashboard-order p, .dashboard-user p, .dashboard-university p { margin-top: 5px; color: #a1a1aa; font-size: 12px; }
+.dashboard-order, .dashboard-user { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; }
+.dashboard-order strong, .dashboard-user strong { color: #fafafa; font-size: 13px; }
+.dashboard-order p, .dashboard-user p { margin-top: 5px; color: #a1a1aa; font-size: 12px; }
 .dashboard-order small { display: block; margin-top: 8px; color: #a1a1aa; font-size: 11px; }
 .dashboard-order select { width: 150px; }
 .dashboard-role, .dashboard-count { color: #fdba74; font-size: 12px; font-weight: 700; text-transform: capitalize; }
-.dashboard-secret { display: grid; gap: 10px; margin: 16px 0; padding: 20px; border: 1px solid rgba(249, 115, 22, .45); border-radius: 15px; background: rgba(249, 115, 22, .08); }
-.dashboard-secret code { overflow-wrap: anywhere; padding: 10px; border-radius: 7px; background: #09090b; color: #fdba74; }
-.dashboard-secret p { color: #a1a1aa; font-size: 12px; }
 .dashboard-error { margin-top: 18px; padding: 12px 14px; border: 1px solid rgba(248, 113, 113, 0.2); border-radius: 10px; background: rgba(248, 113, 113, 0.08); color: #fca5a5; font-size: 13px; }
 .dashboard-message { padding: 24px 0; }
-.platform-form { grid-template-columns: 2fr 2fr auto; align-items: end; }
-.platform-form > button { align-self: end; }
-
 @media (max-width: 800px) {
   .dashboard-shell { padding: 0 20px 36px; }
   .dashboard-menu-item { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .platform-form { grid-template-columns: 1fr 1fr; }
-  .platform-form > button { grid-column: 1 / -1; }
 }
 
 @media (max-width: 560px) {
@@ -105,8 +99,8 @@
   .dashboard-account { width: 100%; justify-content: space-between; }
   .dashboard-tabs { overflow-x: auto; }
   .dashboard-tab { white-space: nowrap; }
-  .dashboard-form, .dashboard-menu-item, .platform-form { grid-template-columns: 1fr; }
+  .dashboard-form, .dashboard-menu-item { grid-template-columns: 1fr; }
   .dashboard-row-actions { justify-content: start; }
-  .dashboard-order, .dashboard-user, .dashboard-university { align-items: flex-start; flex-direction: column; }
+  .dashboard-order, .dashboard-user { align-items: flex-start; flex-direction: column; }
   .dashboard-order select { width: 100%; }
 }

@@ -7,20 +7,27 @@ import authRoutes from './routes/auth.js'
 import menuRoutes from './routes/menu.js'
 import orderRoutes from './routes/orders.js'
 import adminRoutes from './routes/admin.js'
-import platformRoutes from './routes/platform.js'
 import studentRoutes from './routes/student.js'
 import universityRoutes from './routes/universities.js'
 import { database } from './db.js'
 
 const app = express()
 const server = http.createServer(app)
+const clientOrigins = process.env.CLIENT_URL
+  ? [process.env.CLIENT_URL]
+  : [
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://localhost:5174',
+      'http://127.0.0.1:5174',
+    ]
 const io = new Server(server, {
-  cors: { origin: process.env.CLIENT_URL || 'http://localhost:5173' },
+  cors: { origin: clientOrigins },
 })
 const port = Number(process.env.PORT) || 3001
 
 app.set('io', io)
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }))
+app.use(cors({ origin: clientOrigins }))
 app.use(express.json({ limit: '100kb' }))
 
 app.get('/api/health', (_request, response) => {
@@ -34,7 +41,6 @@ app.get('/api/health', (_request, response) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/universities', universityRoutes)
 app.use('/api/admin', adminRoutes)
-app.use('/api/platform', platformRoutes)
 app.use('/api/student', studentRoutes)
 app.use('/api/menu', menuRoutes)
 app.use('/api/orders', orderRoutes)

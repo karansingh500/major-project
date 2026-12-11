@@ -1,0 +1,256 @@
+item_id,name,category,price,prep_time,diet,course,flavor_profile,region
+indian-001,Balu shahi,Quick bites,45,70,vegetarian,dessert,sweet,East
+indian-002,Boondi,Quick bites,45,110,vegetarian,dessert,sweet,West
+indian-003,Gajar ka halwa,Quick bites,45,75,vegetarian,dessert,sweet,North
+indian-004,Ghevar,Quick bites,45,45,vegetarian,dessert,sweet,West
+indian-005,Gulab jamun,Quick bites,45,55,vegetarian,dessert,sweet,East
+indian-006,Imarti,Quick bites,45,60,vegetarian,dessert,sweet,East
+indian-007,Jalebi,Quick bites,45,60,vegetarian,dessert,sweet,North
+indian-008,Kaju katli,Quick bites,45,30,vegetarian,dessert,sweet,
+indian-009,Kalakand,Quick bites,45,50,vegetarian,dessert,sweet,East
+indian-010,Kheer,Quick bites,45,50,vegetarian,dessert,sweet,
+indian-011,Laddu,Quick bites,45,50,vegetarian,dessert,sweet,
+indian-012,Lassi,Quick bites,45,10,vegetarian,dessert,sweet,North
+indian-013,Nankhatai,Quick bites,45,50,vegetarian,dessert,sweet,
+indian-014,Petha,Quick bites,45,40,vegetarian,dessert,sweet,North
+indian-015,Phirni,Quick bites,45,50,vegetarian,dessert,sweet,East
+indian-016,Rabri,Quick bites,45,55,vegetarian,dessert,sweet,North
+indian-017,Sheera,Quick bites,45,35,vegetarian,dessert,sweet,West
+indian-018,Singori,Quick bites,45,30,vegetarian,dessert,sweet,North
+indian-019,Sohan halwa,Quick bites,45,70,vegetarian,dessert,sweet,North
+indian-020,Sohan papdi,Quick bites,45,70,vegetarian,dessert,sweet,West
+indian-021,Chhena jalebi,Quick bites,45,60,vegetarian,dessert,sweet,East
+indian-022,Chhena kheeri,Quick bites,45,70,vegetarian,dessert,sweet,East
+indian-023,Chhena poda,Quick bites,45,55,vegetarian,dessert,sweet,East
+indian-024,Cham cham,Quick bites,45,100,vegetarian,dessert,sweet,East
+indian-025,Kheer sagar,Quick bites,45,85,vegetarian,dessert,sweet,East
+indian-026,Ledikeni,Quick bites,45,90,vegetarian,dessert,sweet,East
+indian-027,Lyangcha,Quick bites,45,50,vegetarian,dessert,sweet,North East
+indian-028,Malapua,Quick bites,45,130,vegetarian,dessert,sweet,North
+indian-029,Mihidana,Quick bites,45,45,vegetarian,dessert,sweet,East
+indian-030,Misti doi,Quick bites,45,510,vegetarian,dessert,sweet,East
+indian-031,Pantua,Quick bites,45,90,vegetarian,dessert,sweet,East
+indian-032,Pithe,Quick bites,45,50,vegetarian,dessert,sweet,North East
+indian-033,Rasabali,Quick bites,45,45,vegetarian,dessert,sweet,East
+indian-034,Ras malai,Quick bites,45,240,vegetarian,dessert,sweet,East
+indian-035,Rasgulla,Quick bites,45,100,vegetarian,dessert,sweet,East
+indian-036,Sandesh,Quick bites,45,50,vegetarian,dessert,sweet,East
+indian-037,Adhirasam,Quick bites,45,60,vegetarian,dessert,sweet,East
+indian-038,Ariselu,Quick bites,45,90,vegetarian,dessert,sweet,South
+indian-039,Bandar laddu,Quick bites,45,40,vegetarian,dessert,sweet,South
+indian-040,Chikki,Quick bites,45,30,vegetarian,dessert,sweet,West
+indian-041,Dharwad pedha,Quick bites,45,80,vegetarian,dessert,sweet,South
+indian-042,Double ka meetha,Quick bites,45,50,vegetarian,dessert,sweet,South
+indian-043,Gavvalu,Quick bites,45,40,vegetarian,dessert,sweet,South
+indian-044,Kakinada khaja,Quick bites,45,40,vegetarian,dessert,sweet,South
+indian-045,Kuzhi paniyaram,Quick bites,45,30,vegetarian,dessert,sweet,South
+indian-046,Mysore pak,Quick bites,45,25,vegetarian,dessert,sweet,South
+indian-047,Obbattu holige,Full meals,110,240,vegetarian,main course,sweet,South
+indian-048,Palathalikalu,Quick bites,45,35,vegetarian,dessert,sweet,South
+indian-049,Poornalu,Quick bites,45,300,vegetarian,dessert,sweet,South
+indian-050,Pongal,Quick bites,45,25,vegetarian,dessert,sweet,South
+indian-051,Pootharekulu,Quick bites,45,70,vegetarian,dessert,sweet,South
+indian-052,Qubani ka meetha,Quick bites,45,30,vegetarian,dessert,sweet,South
+indian-053,Sheer korma,Quick bites,45,30,vegetarian,dessert,sweet,South
+indian-054,Unni Appam,Quick bites,45,30,vegetarian,dessert,sweet,South
+indian-055,Kajjikaya,Quick bites,45,55,vegetarian,dessert,sweet,South
+indian-056,Anarsa,Quick bites,45,60,vegetarian,dessert,sweet,West
+indian-057,Basundi,Quick bites,45,45,vegetarian,dessert,sweet,West
+indian-058,Dhondas,Quick bites,45,60,vegetarian,dessert,sweet,West
+indian-059,Doodhpak,Quick bites,45,70,vegetarian,dessert,sweet,West
+indian-060,Mahim halwa,Quick bites,45,35,vegetarian,dessert,sweet,West
+indian-061,Modak,Quick bites,45,25,vegetarian,dessert,sweet,West
+indian-062,Shankarpali,Quick bites,45,45,vegetarian,dessert,sweet,West
+indian-063,Shrikhand,Quick bites,45,730,vegetarian,dessert,sweet,West
+indian-064,Sutar feni,Quick bites,45,70,vegetarian,dessert,sweet,West
+indian-065,Maach Jhol,Full meals,160,50,non vegetarian,main course,spicy,North East
+indian-066,Pork Bharta,Full meals,160,40,non vegetarian,main course,spicy,North East
+indian-067,Chak Hao Kheer,Quick bites,45,285,vegetarian,dessert,sweet,North East
+indian-068,Galho,Full meals,160,20,non vegetarian,main course,spicy,North East
+indian-069,Aloo gobi,Full meals,110,30,vegetarian,main course,spicy,North
+indian-070,Aloo tikki,Full meals,110,25,vegetarian,main course,spicy,North
+indian-071,Aloo matar,Full meals,110,45,vegetarian,main course,spicy,North
+indian-072,Aloo methi,Full meals,110,50,vegetarian,main course,bitter,North
+indian-073,Aloo shimla mirch,Full meals,110,50,vegetarian,main course,spicy,North
+indian-074,Bhatura,Full meals,110,40,vegetarian,main course,spicy,North
+indian-075,Bhindi masala,Full meals,110,50,vegetarian,main course,spicy,North
+indian-076,Biryani,Full meals,160,150,non vegetarian,main course,spicy,South
+indian-077,Butter chicken,Full meals,160,45,non vegetarian,main course,spicy,North
+indian-078,Chana masala,Full meals,110,50,vegetarian,main course,spicy,North
+indian-079,Chapati,Full meals,110,20,vegetarian,main course,,West
+indian-080,Chicken razala,Full meals,160,45,non vegetarian,main course,spicy,East
+indian-081,Chicken Tikka masala,Full meals,160,60,non vegetarian,main course,spicy,North
+indian-082,Chicken Tikka,Quick bites,70,165,non vegetarian,starter,spicy,North
+indian-083,Chole bhature,Full meals,110,50,vegetarian,main course,spicy,North
+indian-084,Daal baati churma,Full meals,110,100,vegetarian,main course,spicy,West
+indian-085,Daal puri,Full meals,110,60,vegetarian,main course,spicy,East
+indian-086,Dal makhani,Full meals,110,70,vegetarian,main course,sweet,North
+indian-087,Dal tadka,Full meals,110,40,vegetarian,main course,spicy,North
+indian-088,Dum aloo,Full meals,110,70,vegetarian,main course,spicy,North
+indian-089,Poha,Quick bites,45,50,vegetarian,snack,spicy,West
+indian-090,Fara,Quick bites,45,70,vegetarian,snack,spicy,Central
+indian-091,Kachori,Quick bites,45,90,vegetarian,snack,spicy,North
+indian-092,Kadai paneer,Full meals,110,50,vegetarian,main course,spicy,North
+indian-093,Kadhi pakoda,Full meals,110,70,vegetarian,main course,spicy,North
+indian-094,Karela bharta,Full meals,110,70,vegetarian,main course,bitter,North
+indian-095,Khichdi,Full meals,110,60,vegetarian,main course,spicy,
+indian-096,Kofta,Full meals,110,60,vegetarian,main course,spicy,North
+indian-097,Kulfi falooda,Quick bites,45,70,vegetarian,dessert,sweet,
+indian-098,Lauki ke kofte,Full meals,110,60,vegetarian,main course,spicy,North
+indian-099,Lauki ki subji,Full meals,110,30,vegetarian,main course,spicy,
+indian-100,Litti chokha,Full meals,110,105,vegetarian,main course,spicy,North
+indian-101,Makki di roti sarson da saag,Full meals,110,55,vegetarian,main course,spicy,North
+indian-102,Misi roti,Full meals,110,60,vegetarian,main course,spicy,North
+indian-103,Mushroom do pyaza,Full meals,110,40,vegetarian,main course,spicy,North
+indian-104,Mushroom matar,Full meals,110,40,vegetarian,main course,spicy,North
+indian-105,Naan,Full meals,110,90,vegetarian,main course,,North
+indian-106,Navrattan korma,Full meals,110,65,vegetarian,main course,spicy,North
+indian-107,Palak paneer,Full meals,110,60,vegetarian,main course,spicy,North
+indian-108,Paneer butter masala,Full meals,110,60,vegetarian,main course,spicy,North
+indian-109,Paneer tikka masala,Full meals,110,60,vegetarian,main course,spicy,North
+indian-110,Pani puri,Quick bites,45,17,vegetarian,snack,spicy,
+indian-111,Panjeeri,Quick bites,45,35,vegetarian,dessert,sweet,
+indian-112,Papad,Quick bites,45,10,vegetarian,snack,spicy,
+indian-113,Paratha,Full meals,110,60,vegetarian,main course,spicy,North
+indian-114,Pattor,Full meals,110,40,vegetarian,main course,spicy,West
+indian-115,Pindi chana,Full meals,110,620,vegetarian,main course,spicy,North
+indian-116,Rajma chaval,Full meals,110,105,vegetarian,main course,spicy,North
+indian-117,Rongi,Full meals,110,40,vegetarian,main course,,North
+indian-118,Samosa,Quick bites,45,60,vegetarian,snack,spicy,
+indian-119,Sattu ki roti,Full meals,110,30,vegetarian,main course,spicy,North
+indian-120,Shahi paneer,Full meals,110,60,vegetarian,main course,spicy,North
+indian-121,Shahi tukra,Quick bites,45,40,vegetarian,dessert,sweet,South
+indian-122,Vegetable jalfrezi,Full meals,110,40,vegetarian,main course,spicy,North
+indian-123,Tandoori Chicken,Full meals,160,270,non vegetarian,main course,spicy,North
+indian-124,Tandoori Fish Tikka,Quick bites,70,270,non vegetarian,starter,spicy,North
+indian-125,Attu,Quick bites,45,175,vegetarian,snack,spicy,South
+indian-126,Avial,Full meals,110,75,vegetarian,main course,spicy,South
+indian-127,Bisi bele bath,Full meals,110,75,vegetarian,main course,spicy,South
+indian-128,Currivepillai sadam,Full meals,110,30,vegetarian,main course,spicy,South
+indian-129,Dosa,Quick bites,45,450,vegetarian,snack,spicy,South
+indian-130,Idiappam,Quick bites,45,150,vegetarian,snack,spicy,South
+indian-131,Idli,Quick bites,45,450,vegetarian,snack,spicy,South
+indian-132,Kanji,Quick bites,45,55,vegetarian,snack,,South
+indian-133,Kaara kozhambu,Full meals,110,40,vegetarian,main course,spicy,South
+indian-134,Keerai kootu,Full meals,110,50,vegetarian,main course,spicy,South
+indian-135,Keerai masiyal,Full meals,110,40,vegetarian,main course,spicy,South
+indian-136,Keerai sadam,Full meals,110,30,vegetarian,main course,spicy,South
+indian-137,Keerai poriyal,Full meals,110,50,vegetarian,main course,spicy,South
+indian-138,Beef Fry,Full meals,160,70,non vegetarian,main course,spicy,South
+indian-139,Kootu,Full meals,110,25,vegetarian,main course,spicy,South
+indian-140,Kos kootu,Full meals,110,30,vegetarian,main course,spicy,South
+indian-141,Koshambri,Full meals,110,30,vegetarian,main course,spicy,South
+indian-142,Kothamali sadam,Full meals,110,30,vegetarian,main course,spicy,South
+indian-143,Kuzhakkattai,Full meals,110,100,vegetarian,main course,spicy,South
+indian-144,Kuzhambu,Full meals,110,35,vegetarian,main course,spicy,South
+indian-145,Masala Dosa,Quick bites,45,450,vegetarian,snack,spicy,South
+indian-146,Pachadi,Full meals,110,35,vegetarian,main course,,South
+indian-147,Paniyaram,Full meals,110,30,vegetarian,main course,,South
+indian-148,Papadum,Quick bites,45,10,vegetarian,snack,spicy,South
+indian-149,Paravannam,Full meals,110,40,vegetarian,main course,spicy,South
+indian-150,Payasam,Quick bites,45,45,vegetarian,dessert,sweet,South
+indian-151,Paruppu sadam,Full meals,110,30,vegetarian,main course,,South
+indian-152,Pesarattu,Quick bites,45,140,vegetarian,snack,spicy,South
+indian-153,Poriyal,Full meals,110,40,vegetarian,main course,spicy,South
+indian-154,Puli sadam,Full meals,110,30,vegetarian,main course,,South
+indian-155,Rasam,Full meals,110,45,vegetarian,main course,spicy,South
+indian-156,Puttu,Full meals,110,535,vegetarian,main course,,South
+indian-157,Sambar,Full meals,110,65,vegetarian,main course,spicy,South
+indian-158,Sandige,Full meals,110,180,vegetarian,main course,,South
+indian-159,Sevai,Full meals,110,150,vegetarian,main course,,South
+indian-160,Thayir sadam,Full meals,110,30,vegetarian,main course,,South
+indian-161,Theeyal,Full meals,110,35,vegetarian,main course,,South
+indian-162,Uttapam,Quick bites,45,30,vegetarian,snack,spicy,South
+indian-163,Vada,Quick bites,45,35,vegetarian,snack,spicy,South
+indian-164,Chicken Varuval,Full meals,160,45,non vegetarian,main course,spicy,South
+indian-165,Upma,Quick bites,45,30,vegetarian,snack,spicy,
+indian-166,Amti,Full meals,110,55,vegetarian,main course,spicy,West
+indian-167,Zunka,Full meals,110,35,vegetarian,main course,spicy,West
+indian-168,Kolim Jawla,Full meals,160,40,non vegetarian,main course,spicy,West
+indian-169,Saath,Full meals,110,60,vegetarian,main course,spicy,West
+indian-170,Bajri no rotlo,Full meals,110,20,vegetarian,main course,spicy,West
+indian-171,Coconut vadi,Quick bites,45,50,vegetarian,dessert,sweet,West
+indian-172,Bhakri,Full meals,110,45,vegetarian,main course,,West
+indian-173,Bombil fry,Full meals,160,40,non vegetarian,main course,spicy,West
+indian-174,Chakali,Quick bites,45,50,vegetarian,snack,spicy,West
+indian-175,Chevdo,Quick bites,45,50,vegetarian,snack,spicy,West
+indian-176,Chorafali,Quick bites,45,20,vegetarian,snack,spicy,West
+indian-177,Copra paak,Full meals,110,50,vegetarian,main course,,West
+indian-178,Daal Dhokli,Full meals,110,50,vegetarian,main course,spicy,West
+indian-179,Kutchi dabeli,Quick bites,45,40,vegetarian,snack,spicy,West
+indian-180,Dahi vada,Quick bites,45,60,vegetarian,snack,,West
+indian-181,Dalithoy,Full meals,110,25,vegetarian,main course,,West
+indian-182,Dhokla,Quick bites,45,30,vegetarian,snack,spicy,West
+indian-183,Dudhi halwa,Quick bites,45,45,vegetarian,dessert,sweet,West
+indian-184,Gatta curry,Full meals,110,30,vegetarian,main course,spicy,West
+indian-185,Gud papdi,Quick bites,45,30,vegetarian,dessert,sweet,West
+indian-186,Ghooghra,Quick bites,45,47,vegetarian,snack,spicy,West
+indian-187,Handwo,Quick bites,45,50,vegetarian,snack,spicy,West
+indian-188,Halvasan,Quick bites,45,40,vegetarian,dessert,sweet,West
+indian-189,Jeera Aloo,Full meals,110,40,vegetarian,main course,spicy,West
+indian-190,Kansar,Full meals,110,50,vegetarian,main course,,West
+indian-191,Keri no ras,Full meals,110,20,vegetarian,main course,sour,West
+indian-192,Khakhra,Quick bites,45,60,vegetarian,snack,spicy,West
+indian-193,Khandvi,Quick bites,45,65,vegetarian,snack,spicy,West
+indian-194,Kombdi vade,Quick bites,45,35,vegetarian,snack,spicy,West
+indian-195,Laapsi,Full meals,110,50,vegetarian,main course,spicy,Central
+indian-196,Koshimbir,Full meals,110,20,vegetarian,main course,spicy,West
+indian-197,Methi na Gota,Full meals,110,45,vegetarian,main course,bitter,West
+indian-198,Mohanthal,Quick bites,45,50,vegetarian,dessert,sweet,West
+indian-199,Muthiya,Quick bites,45,45,vegetarian,snack,bitter,West
+indian-200,Patra,Quick bites,45,50,vegetarian,snack,spicy,West
+indian-201,Pav Bhaji,Full meals,110,60,vegetarian,main course,spicy,West
+indian-202,Puri Bhaji,Full meals,110,40,vegetarian,main course,spicy,West
+indian-203,Sabudana Khichadi,Quick bites,45,100,vegetarian,snack,spicy,West
+indian-204,Sev khamani,Full meals,110,50,vegetarian,main course,spicy,West
+indian-205,Sev tameta,Full meals,110,50,vegetarian,main course,spicy,West
+indian-206,Namakpara,Quick bites,45,45,vegetarian,snack,spicy,West
+indian-207,Sukhdi,Quick bites,45,30,vegetarian,dessert,sweet,West
+indian-208,Surnoli,Quick bites,45,70,vegetarian,snack,spicy,West
+indian-209,Thalipeeth,Full meals,110,55,vegetarian,main course,spicy,West
+indian-210,Undhiyu,Full meals,110,85,vegetarian,main course,spicy,West
+indian-211,Veg Kolhapuri,Full meals,110,50,vegetarian,main course,spicy,West
+indian-212,Vindaloo,Full meals,160,50,non vegetarian,main course,spicy,West
+indian-213,Lilva Kachori,Quick bites,45,36,vegetarian,snack,spicy,West
+indian-214,Mag Dhokli,Quick bites,45,47,vegetarian,snack,spicy,West
+indian-215,Khichu,Quick bites,45,15,vegetarian,snack,spicy,West
+indian-216,Thepla,Quick bites,45,45,vegetarian,snack,spicy,West
+indian-217,Farsi Puri,Quick bites,45,47,vegetarian,snack,,West
+indian-218,Khaman,Quick bites,45,30,vegetarian,snack,spicy,West
+indian-219,Turiya Patra Vatana sabji,Full meals,110,75,vegetarian,main course,spicy,West
+indian-220,Churma Ladoo,Quick bites,45,52,vegetarian,dessert,sweet,West
+indian-221,Cheera Doi,Quick bites,45,40,vegetarian,dessert,sweet,East
+indian-222,Gheela Pitha,Quick bites,45,40,vegetarian,dessert,sweet,North East
+indian-223,Khar,Full meals,110,30,vegetarian,main course,,North East
+indian-224,Kumol Sawul,Full meals,160,40,non vegetarian,main course,spicy,North East
+indian-225,Luchi,Full meals,110,50,vegetarian,main course,,East
+indian-226,Alu Pitika,Full meals,160,25,non vegetarian,main course,spicy,North East
+indian-227,Masor tenga,Full meals,160,40,non vegetarian,main course,spicy,North East
+indian-228,Bengena Pitika,Full meals,110,40,vegetarian,main course,,North East
+indian-229,Bilahi Maas,Full meals,160,30,non vegetarian,main course,,North East
+indian-230,Black rice,Full meals,160,40,non vegetarian,main course,,North East
+indian-231,Bora Sawul,Full meals,110,40,vegetarian,main course,spicy,North East
+indian-232,Brown Rice,Full meals,110,40,vegetarian,main course,,
+indian-233,Chingri malai curry,Full meals,160,50,non vegetarian,main course,spicy,East
+indian-234,Goja,Quick bites,45,80,vegetarian,dessert,sweet,East
+indian-235,Hando Guri,Quick bites,45,40,vegetarian,dessert,sweet,North East
+indian-236,Haq Maas,Full meals,160,60,non vegetarian,main course,spicy,North East
+indian-237,Chingri Bhape,Full meals,160,45,non vegetarian,main course,,East
+indian-238,Kabiraji,Full meals,160,40,non vegetarian,main course,spicy,East
+indian-239,Khorisa,Full meals,110,40,vegetarian,main course,spicy,North East
+indian-240,Koldil Chicken,Full meals,160,40,non vegetarian,main course,spicy,North East
+indian-241,Konir Dom,Full meals,160,40,non vegetarian,main course,spicy,North East
+indian-242,Koldil Duck,Full meals,160,40,non vegetarian,main course,spicy,North East
+indian-243,Masor Koni,Full meals,160,40,non vegetarian,main course,spicy,North East
+indian-244,Mishti Chholar Dal,Full meals,110,40,vegetarian,main course,sweet,East
+indian-245,Pakhala,Full meals,110,40,vegetarian,main course,,East
+indian-246,Pani Pitha,Full meals,110,30,vegetarian,main course,,North East
+indian-247,Payokh,Quick bites,45,40,vegetarian,dessert,sweet,North East
+indian-248,Prawn malai curry,Full meals,160,65,non vegetarian,main course,spicy,East
+indian-249,Red Rice,Full meals,110,40,vegetarian,main course,,
+indian-250,Shukto,Full meals,110,30,vegetarian,main course,spicy,East
+indian-251,Til Pitha,Quick bites,45,35,vegetarian,dessert,sweet,North East
+indian-252,Bebinca,Quick bites,45,80,vegetarian,dessert,sweet,West
+indian-253,Shufta,Quick bites,45,40,vegetarian,dessert,sweet,North
+indian-254,Mawa Bati,Quick bites,45,65,vegetarian,dessert,sweet,Central
+indian-255,Pinaca,Quick bites,45,40,vegetarian,dessert,sweet,West

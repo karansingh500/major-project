@@ -10,16 +10,15 @@ const client = await database.connect()
 
 try {
   await client.query('BEGIN')
-  const { university, adminSetupCode, staffInviteCode } = await provisionUniversity(
+  const { university, staffInviteCode } = await provisionUniversity(
     client,
     name.trim(),
     slug,
   )
   await client.query('COMMIT')
   console.log(`Created ${university.name} (${university.slug}).`)
-  console.log(`One-time first-admin setup code: ${adminSetupCode}`)
   console.log(`Staff invitation code: ${staffInviteCode}`)
-  console.log('Save these codes securely; they cannot be retrieved from the database.')
+  console.log('Save the staff invitation code securely; it cannot be retrieved from the database.')
 } catch (error) {
   await client.query('ROLLBACK')
   if (error.code === '23505') {
